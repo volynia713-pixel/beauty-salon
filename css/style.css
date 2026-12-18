@@ -409,23 +409,51 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .about__inner { gap: 36px; }
 }
 
+/* ---------- Адаптив ---------- */
 @media (max-width: 860px) {
   .burger { display: flex; }
-  .nav { position: fixed; top: 0; right: 0; width: min(320px, 82vw); height: 100vh; background: var(--bg); padding: 96px 32px 32px; box-shadow: -10px 0 40px rgba(30, 30, 30, 0.12); transform: translateX(100%); transition: transform 0.35s ease; z-index: 90; }
+  .nav {
+    position: fixed; top: 0; right: 0;
+    width: min(320px, 82vw); height: 100vh;
+    background: var(--bg);
+    padding: 96px 32px 32px;
+    box-shadow: -10px 0 40px rgba(30, 30, 30, 0.12);
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    z-index: 90;
+  }
   .nav.is-open { transform: translateX(0); }
   .nav__list { flex-direction: column; gap: 24px; }
   .nav__link { font-size: 20px; }
   .header__actions .btn { display: none; }
 
   .hero { padding-top: 110px; }
-  .hero__inner { grid-template-columns: 1fr; min-height: auto; padding-bottom: 48px; }
+  .hero__inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-bottom: 40px; /* меньше отступ */
+  }
   .hero__content { order: 1; }
-  .hero__media { order: 2; margin-top: 8px; }
-  .hero__photo { height: 440px; }
+  .hero__media { order: 2; margin-top: 12px; margin-bottom: 20px; } /* + отступ снизу */
+
   .hero__photo-wrap { max-width: 100%; }
-  .hero__accent { right: -14px; bottom: -14px; left: 14px; top: 14px; }
-  .hero__mini-card { left: 8px; bottom: 16px; }
-  .hero__strip { height: 120px; }
+  .hero__photo { height: 440px; }
+
+  /* Рамку на мобилке убираем — она и создаёт наезд/торчание */
+  .hero__accent { display: none; }
+
+  .hero__mini-card {
+    left: 8px;
+    bottom: 12px;
+    padding: 8px 14px 8px 8px;
+  }
+  .hero__mini-img { width: 44px; height: 44px; }
+
+  .hero__strip {
+    height: 120px;
+    position: relative;
+    z-index: 1;
+  }
 
   .section { padding: 72px 0; }
   .section__head { margin-bottom: 36px; }
@@ -448,11 +476,31 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .hero__buttons .btn { width: 100%; }
   .hero__badges { gap: 22px; }
   .badge strong { font-size: 22px; }
+
   .hero__photo { height: 360px; }
-  .hero__mini-card { padding: 8px 14px 8px 8px; }
-  .hero__mini-img { width: 44px; height: 44px; }
+  .hero__photo-wrap { border-radius: var(--radius); overflow: hidden; }
+
+  .hero__mini-card {
+    left: 8px;
+    bottom: 10px;
+    padding: 8px 12px 8px 8px;
+  }
+  .hero__mini-img { width: 40px; height: 40px; }
+  .hero__mini-text span { font-size: 11px; }
+  .hero__mini-text strong { font-size: 13px; }
+
   .hero__strip { height: 90px; }
+
   .review-card { padding: 28px 22px; }
   .review-card__text { font-size: 18px; }
   .footer__inner { flex-direction: column; align-items: flex-start; }
+
+  /* Кнопка «наверх» — меньше и не лезет на контент */
+  .to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
 }
