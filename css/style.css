@@ -400,16 +400,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .to-top:hover { background: var(--gold); }
 
 /* ---------- Адаптив ---------- */
-@media (max-width: 1024px) {
-  .nav__list { gap: 22px; }
-  .header__phone { display: none; }
-  .hero__inner { gap: 32px; }
-  .hero__photo { height: 500px; }
-  .services__grid, .doctors__grid, .prices__grid { gap: 18px; }
-  .about__inner { gap: 36px; }
-}
-
-/* ---------- Адаптив ---------- */
 @media (max-width: 860px) {
   .burger { display: flex; }
   .nav {
